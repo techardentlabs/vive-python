@@ -16,7 +16,9 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://app.getvive.ai"
-Documentation = "https://app.getvive.ai/docs"
+Documentation = "https://docs.getvive.ai"
+Repository = "https://github.com/techardentlabs/vive-python"
+Issues = "https://github.com/techardentlabs/vive-python/issues"
 Source = "https://github.com/techardentlabs/vive-python"
 
 [build-system]
