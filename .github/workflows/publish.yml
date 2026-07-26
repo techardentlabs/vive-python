@@ -1,0 +1,75 @@
+name: Publish to PyPI
+
+# Trusted publishing: PyPI verifies a short-lived OIDC token from this exact
+# workflow in this exact repository, so there is no API token to store or leak.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: Verify the wheel imports and works
+        run: |
+          uv venv
+          uv pip install dist/*.whl
+          uv run python - <<'PY'
+          import hashlib, hmac
+          from vive import Vive, ViveError, verify_webhook_signature, parse_webhook
+
+          # Constructing without a key must fail here, not at request time.
+          try:
+              Vive(api_key="")
+              raise SystemExit("FAIL: constructed with no API key")
+          except ValueError:
+              pass
+
+          secret, body = "whsec_test", b'{"event":"message.received"}'
+          sig = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+
+          assert verify_webhook_signature(body, sig, secret) is True
+          assert verify_webhook_signature(body, "sha256=deadbeef", secret) is False
+          assert verify_webhook_signature(body, sig, "whsec_other") is False
+          assert verify_webhook_signature(body, None, secret) is False
+          assert parse_webhook(body, sig, secret)["event"] == "message.received"
+
+          try:
+              parse_webhook(body, "sha256=bad", secret)
+              raise SystemExit("FAIL: parse_webhook accepted a bad signature")
+          except ViveError:
+              pass
+
+          print("ok  the built wheel imports and verifies signatures correctly")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # The OIDC token PyPI checks. Without this the upload is rejected.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
