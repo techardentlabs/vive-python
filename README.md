@@ -24,4 +24,4 @@ message = vive.send_text(
 - Automatic retry of `429` and `5xx` with backoff; never retries `4xx`
 - Constant-time webhook signature verification
 
-Full documentation: [docs](../../docs).
+Full documentation: <https://app.getvive.ai/docs/>.
