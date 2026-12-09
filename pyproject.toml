@@ -1,11 +1,11 @@
 [project]
 name = "vive"
 version = "1.0.0"
-description = "Official Python client for the Vive WhatsApp messaging API"
+description = "Official Python client for the RoutMe WhatsApp messaging API"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-keywords = ["whatsapp", "messaging", "vive"]
+keywords = ["whatsapp", "messaging", "vive", "routme"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -15,8 +15,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://app.getvive.ai"
-Documentation = "https://docs.getvive.ai"
+Homepage = "https://routme.io"
+Documentation = "https://docs.routme.io"
 Repository = "https://github.com/techardentlabs/vive-python"
 Issues = "https://github.com/techardentlabs/vive-python/issues"
 Source = "https://github.com/techardentlabs/vive-python"
