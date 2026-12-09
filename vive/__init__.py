@@ -261,7 +261,7 @@ class Vive:
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "vive-python/1.0",
+            "User-Agent": "vive-python/1.1",
         }
         if idempotency_key:
             headers["Idempotency-Key"] = idempotency_key
