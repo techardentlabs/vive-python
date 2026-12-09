@@ -1,4 +1,4 @@
-"""Official Python client for the Vive messaging API."""
+"""Official Python client for the RoutMe messaging API."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ __all__ = [
     "parse_webhook",
 ]
 
-DEFAULT_BASE_URL = "https://app.getvive.ai"
+DEFAULT_BASE_URL = "https://api.routme.io"
 
 
 class ViveError(Exception):
@@ -98,10 +98,10 @@ class Message:
 
 class Vive:
     """
-    Client for the Vive messaging API.
+    Client for the RoutMe messaging API.
 
         vive = Vive()                       # reads VIVE_API_KEY
-        vive.send_text(to="15551234567", text="Hello from Vive!")
+        vive.send_text(to="15551234567", text="Hello from RoutMe!")
     """
 
     def __init__(
